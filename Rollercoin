@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#100d22" />
+  <meta name="description" content="ROLLERCOIN MINING DASHBOARD — เครื่องมือคำนวณและวิเคราะห์รายได้การขุดในเกม RollerCoin" />
+  <title>ROLLERCOIN MINING DASHBOARD</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Rajdhani:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#0d0b1c;--panel:#17142d;--panel2:#211d3e;--line:#39315f;--text:#f6f2ff;--muted:#a9a0c7;--cyan:#53e7e0;--pink:#f45dc9;--yellow:#ffd86a;--green:#65e5a7;--red:#ff718a;--violet:#8b6bff;--shadow:0 14px 40px rgba(0,0,0,.3)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:radial-gradient(ellipse at 20% -10%,rgba(91,63,173,.28),transparent 38%),radial-gradient(ellipse at 100% 20%,rgba(48,174,174,.12),transparent 30%),var(--bg);color:var(--text);font-family:'Noto Sans Thai','Rajdhani',sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+    .app{position:relative;max-width:760px;margin:0 auto;padding:18px 14px calc(92px + env(safe-area-inset-bottom));}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+    .brand{min-width:0}.brand-main{font-family:'Audiowide','Rajdhani',sans-serif;font-size:clamp(18px,5vw,25px);letter-spacing:1px;line-height:1.1;color:#fff;text-shadow:0 0 15px rgba(83,231,224,.28)}.brand-main span{color:var(--cyan)}.brand-sub{font:600 10px 'Rajdhani',sans-serif;letter-spacing:2.8px;color:var(--muted);margin-top:5px}
+    .top-actions{display:flex;align-items:center;gap:7px}.live{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(101,229,167,.3);background:rgba(101,229,167,.08);color:var(--green);border-radius:99px;padding:6px 9px;font:700 10px 'Rajdhani',sans-serif;letter-spacing:1px;white-space:nowrap}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green)}
+    button,.btn{border:1px solid var(--line);background:linear-gradient(180deg,#292349,#1b1834);color:var(--text);border-radius:12px;padding:10px 12px;font:700 12px 'Rajdhani','Noto Sans Thai',sans-serif;letter-spacing:.4px;cursor:pointer;transition:.18s;box-shadow:0 4px 12px rgba(0,0,0,.14)}button:active{transform:translateY(1px)}button.primary{background:linear-gradient(135deg,#6248c9,#3c2c84);border-color:#8067ed}button.ghost{background:rgba(255,255,255,.035)}button.small{padding:7px 9px;font-size:11px;border-radius:9px}button:disabled{opacity:.55;cursor:wait}
+    .toolbar{display:flex;gap:8px;overflow:auto;padding-bottom:5px;margin:0 0 15px;scrollbar-width:none}.toolbar::-webkit-scrollbar{display:none}.tab{white-space:nowrap;border-radius:99px;padding:8px 14px;font-size:11px;color:var(--muted);background:rgba(255,255,255,.035);box-shadow:none}.tab.active{color:#0e1421;background:var(--cyan);border-color:var(--cyan)}
+    .hero{border:1px solid #4b3e82;background:linear-gradient(135deg,rgba(69,52,133,.95),rgba(28,25,58,.98) 68%);border-radius:20px;padding:17px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:13px}.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(83,231,224,.16);border-radius:50%;right:-70px;top:-95px;box-shadow:0 0 0 17px rgba(83,231,224,.035),0 0 0 36px rgba(83,231,224,.025)}.hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;position:relative;z-index:1}.eyebrow{font:700 11px 'Rajdhani',sans-serif;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}.hero-number{font:700 clamp(27px,8vw,39px) 'Rajdhani',sans-serif;letter-spacing:.2px;line-height:1.1;margin:8px 0 2px}.hero-unit{font-size:13px;color:#d5cfff}.hero-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;position:relative;z-index:1}.pill{padding:6px 9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.09);border-radius:9px;color:#e9e3ff;font-size:10px}.pill b{color:var(--yellow);font-weight:700}.hero-edit{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid rgba(255,255,255,.12)}
+    .section{margin:15px 0}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 9px}.section-title{font:700 14px 'Rajdhani','Noto Sans Thai',sans-serif;letter-spacing:1.1px}.section-title .num{color:var(--cyan);margin-right:6px}.section-hint{font-size:10px;color:var(--muted)}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{min-width:0;background:linear-gradient(145deg,rgba(30,26,58,.97),rgba(20,18,40,.98));border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 8px 22px rgba(0,0,0,.16)}.card.accent{border-color:rgba(83,231,224,.4)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:9px}.card-label{font:700 10px 'Rajdhani',sans-serif;letter-spacing:1.2px;color:var(--muted)}.card-icon{font-size:15px}.big-val{font:700 21px 'Rajdhani',sans-serif;line-height:1.15;overflow-wrap:anywhere}.big-val.cyan{color:var(--cyan)}.big-val.yellow{color:var(--yellow)}.big-val.pink{color:var(--pink)}.sub-val{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.45}
+    .field{min-width:0}.field label{display:block;font:700 10px 'Rajdhani','Noto Sans Thai',sans-serif;letter-spacing:.5px;color:var(--muted);margin-bottom:5px}.field input,.field select{width:100%;min-width:0;background:#100e22;border:1px solid #413966;border-radius:9px;color:#fff;padding:9px 9px;font:600 12px 'Rajdhani','Noto Sans Thai',sans-serif;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(83,231,224,.1)}.field input::placeholder{color:#716a8e}.field select option{background:#17142d;color:#fff}.unit-row{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:7px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.form-grid .full{grid-column:1/-1}.card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+    .coin-bar{display:flex;align-items:center;gap:8px}.coin-bar select{flex:1;min-width:0;background:#100e22;color:#fff;border:1px solid #514579;border-radius:11px;padding:11px;font:700 13px 'Rajdhani','Noto Sans Thai',sans-serif}.coin-symbol{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(135deg,#473a83,#29214e);border:1px solid #63549b;border-radius:12px;font:700 12px 'Rajdhani',sans-serif;color:var(--cyan)}
+    .summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.summary-card{background:linear-gradient(135deg,#211c40,#17142d);border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.summary-card.primary{background:linear-gradient(135deg,rgba(36,93,107,.55),rgba(25,25,52,.98));border-color:rgba(83,231,224,.35)}.summary-label{font:700 10px 'Rajdhani',sans-serif;letter-spacing:1px;color:var(--muted)}.summary-value{font:700 clamp(19px,5vw,25px) 'Rajdhani',sans-serif;margin-top:5px;overflow-wrap:anywhere}.summary-value.cyan{color:var(--cyan)}.summary-value.yellow{color:var(--yellow)}.summary-note{font-size:10px;color:var(--muted);margin-top:3px}.bar-wrap{height:7px;background:#0c0a19;border-radius:99px;margin-top:9px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:99px;width:0}
+    .chart-card{padding:14px}.chart-toolbar{display:flex;gap:6px}.chart-toggle{padding:6px 9px;font-size:10px;border-radius:8px}.chart-toggle.active{background:rgba(83,231,224,.15);border-color:rgba(83,231,224,.55);color:var(--cyan)}canvas{width:100%;height:190px;display:block;margin-top:8px}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:rgba(15,13,31,.7)}table{border-collapse:collapse;width:100%;min-width:500px;font:600 11px 'Rajdhani','Noto Sans Thai',sans-serif}th{color:var(--muted);font-weight:700;text-align:right;background:#211d3e;padding:10px 9px;letter-spacing:.5px;position:sticky;top:0}td{padding:9px;border-top:1px solid rgba(90,77,135,.24);text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}.asset{display:flex;align-items:center;gap:7px}.coin-dot{width:25px;height:25px;border-radius:8px;display:grid;place-items:center;background:#30285a;color:var(--cyan);font-size:9px}.green{color:var(--green)}.red{color:var(--red)}.empty{color:var(--muted);text-align:center;padding:18px;font-size:11px}
+    details{border:1px solid var(--line);border-radius:14px;background:rgba(23,20,45,.86);overflow:hidden}details+details{margin-top:8px}summary{list-style:none;cursor:pointer;padding:13px 14px;font:700 12px 'Rajdhani','Noto Sans Thai',sans-serif;letter-spacing:.6px;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-size:16px;color:var(--cyan)}details[open] summary:after{content:'−'}.details-body{padding:0 13px 13px}.notice{border:1px solid rgba(255,216,106,.28);background:rgba(255,216,106,.07);color:#e8d9a5;padding:10px 11px;border-radius:10px;font-size:10px;line-height:1.6;margin-top:10px}.source{font-size:10px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}.source a{color:var(--cyan);text-decoration:none}.footer{text-align:center;color:#716b8e;font-size:10px;padding:22px 5px 4px}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:rgba(15,13,31,.94);backdrop-filter:blur(16px);border-top:1px solid #30294f;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:center}.bottomnav-inner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.bottomnav a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#8f87ae;text-decoration:none;font-size:9px;padding:3px}.bottomnav a span:first-child{font-size:17px}.bottomnav a.active{color:var(--cyan)}.toast{position:fixed;left:50%;bottom:86px;transform:translate(-50%,15px);background:#2b2550;border:1px solid #61538d;color:#fff;border-radius:12px;padding:10px 14px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}.divider{border:0;border-top:1px solid rgba(90,77,135,.25);margin:12px 0}
+    @media(min-width:620px){.app{padding-top:26px}.grid2{grid-template-columns:repeat(4,minmax(0,1fr))}.summary-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero-edit{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:380px){.app{padding-left:10px;padding-right:10px}.hero{padding:14px}.card{padding:11px}.topbar{align-items:flex-start}.live{display:none}.summary-value{font-size:19px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="brand-main">ROLLER<span>COIN</span></div><div class="brand-sub">MINING DASHBOARD</div></div>
+    <div class="top-actions"><div class="live"><i class="dot"></i><span id="liveStatus">CONNECTING</span></div><button class="small ghost hidden" id="installBtn" type="button">↓ INSTALL</button><button class="small ghost" id="refreshBtn" type="button">↻ REFRESH</button></div>
+  </header>
+
+  <nav class="toolbar" aria-label="Sections">
+    <button class="tab active" data-target="overview">OVERVIEW</button><button class="tab" data-target="power">MY POWER</button><button class="tab" data-target="coinData">COIN DATA</button><button class="tab" data-target="market">MARKET</button><button class="tab" data-target="storage">DATA / BACKUP</button>
+  </nav>
+
+  <section id="overview">
+    <div class="hero" id="power">
+      <div class="hero-head"><div><div class="eyebrow">MY TOTAL POWER</div><div class="hero-number" id="heroPower">0.000 <span class="hero-unit">EH/s</span></div><div class="hero-unit" id="heroPermanent">Permanent Power: —</div></div><div class="pill" id="leaguePill">LEAGUE: —</div></div>
+      <div class="hero-meta"><div class="pill">Power share <b id="heroShare">—</b></div><div class="pill">Allocation <b id="heroAllocation">100%</b></div><div class="pill">Updated <b id="lastSaved">—</b></div></div>
+      <div class="hero-edit">
+        <div class="field"><label for="myPowerValue">TOTAL POWER</label><div class="unit-row"><input id="myPowerValue" type="number" min="0" step="any" placeholder="เช่น 24.134"/><select id="myPowerUnit"><option>EH</option><option>PH</option><option>TH</option><option>GH</option><option>ZH</option></select></div></div>
+        <div class="field"><label for="permanentValue">PERMANENT POWER</label><div class="unit-row"><input id="permanentValue" type="number" min="0" step="any" placeholder="ไม่บังคับ"/><select id="permanentUnit"><option>EH</option><option>PH</option><option>TH</option><option>GH</option><option>ZH</option></select></div></div>
+        <div class="field"><label for="leagueValue">LEAGUE</label><select id="leagueValue"><option>Bronze</option><option>Silver</option><option>Gold I</option><option selected>Gold II</option><option>Gold III</option><option>Platinum I</option><option>Platinum II</option><option>Platinum III</option><option>Diamond I</option><option>Diamond II</option><option>Diamond III</option></select></div>
+        <div class="field"><label for="defaultBlockTime">DEFAULT BLOCK TIME</label><div class="unit-row"><input id="defaultBlockTime" type="number" min="1" step="1" value="600"/><select disabled><option>SEC</option></select></div></div>
+      </div>
+    </div>
+
+    <div class="section" id="coinData">
+      <div class="section-head"><div class="section-title"><span class="num">01</span> COIN SELECTOR</div><div class="section-hint">เลือกเหรียญเพื่อดูผลคำนวณ</div></div>
+      <div class="coin-bar"><div class="coin-symbol" id="coinSymbol">BTC</div><select id="coinSelect" aria-label="Select coin"></select><button class="small" id="addCoinBtn" type="button">＋ COIN</button></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div class="section-title"><span class="num">02</span> LEAGUE POWER</div><button class="small ghost" id="editCoinBtn" type="button">EDIT COIN DATA</button></div>
+      <div class="grid2">
+        <div class="card accent"><div class="card-head"><div class="card-label">LEAGUE POOL POWER</div><span class="card-icon">◉</span></div><div class="big-val cyan" id="poolPowerVal">—</div><div class="sub-val" id="poolPowerEH">Enter the selected coin's league power</div></div>
+        <div class="card"><div class="card-head"><div class="card-label">BLOCK REWARD</div><span class="card-icon">▣</span></div><div class="big-val yellow" id="blockRewardVal">—</div><div class="sub-val" id="blockIntervalVal">Block interval: —</div></div>
+        <div class="card"><div class="card-head"><div class="card-label">MY POOL SHARE</div><span class="card-icon">◈</span></div><div class="big-val pink" id="shareVal">—</div><div class="sub-val">Power allocated ÷ League pool</div></div>
+        <div class="card"><div class="card-head"><div class="card-label">COIN PRICE</div><span class="card-icon">฿</span></div><div class="big-val" id="coinPriceVal">—</div><div class="sub-val" id="coinPriceSource">Coinbase / manual price</div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div class="section-title"><span class="num">03</span> MINING SUMMARY</div><div class="section-hint">ประมาณการจากข้อมูลปัจจุบัน</div></div>
+      <div class="summary-grid">
+        <div class="summary-card primary"><div class="summary-label">REWARD / BLOCK</div><div class="summary-value cyan" id="sumBlock">—</div><div class="summary-note" id="sumBlockTHB">—</div></div>
+        <div class="summary-card"><div class="summary-label">PER DAY</div><div class="summary-value yellow" id="sumDay">—</div><div class="summary-note" id="sumDayTHB">—</div></div>
+        <div class="summary-card"><div class="summary-label">7 DAYS</div><div class="summary-value" id="sumWeek">—</div><div class="summary-note" id="sumWeekTHB">—</div></div>
+        <div class="summary-card"><div class="summary-label">30 DAYS</div><div class="summary-value" id="sumMonth">—</div><div class="summary-note" id="sumMonthTHB">—</div></div>
+      </div>
+      <div class="summary-card" style="margin-top:9px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><div class="summary-label">WITHDRAWAL TARGET</div><div class="summary-value cyan" id="daysToWithdraw">—</div><div class="summary-note" id="withdrawDetail">กรอกยอดถอนขั้นต่ำและยอดคงเหลือ</div></div><div style="text-align:right"><div class="summary-label">ESTIMATED PROGRESS</div><div class="summary-value yellow" style="font-size:18px" id="withdrawProgress">0%</div></div></div><div class="bar-wrap"><div class="bar" id="withdrawBar"></div></div></div>
+    </div>
+
+    <div class="section">
+      <div class="section-head"><div class="section-title"><span class="num">04</span> EARNINGS CHART</div><div class="chart-toolbar"><button class="chart-toggle active" data-chart="coin">COIN</button><button class="chart-toggle" data-chart="thb">THB</button></div></div>
+      <div class="card chart-card"><div class="card-head"><div class="card-label" id="chartTitle">PROJECTED ACCUMULATION · 30 DAYS</div><div class="section-hint" id="chartSubtitle">Selected coin</div></div><canvas id="earningsChart" width="700" height="340" aria-label="Projected earnings chart"></canvas></div>
+    </div>
+
+    <div class="section" id="market">
+      <div class="section-head"><div class="section-title"><span class="num">05</span> COINBASE TOP VOLUME</div><button class="small ghost" id="marketRefresh" type="button">UPDATE</button></div>
+      <div class="source" style="margin:0 2px 8px">เรียงตามมูลค่าซื้อขาย 24 ชม. ของคู่ USD ที่ดึงได้จาก Coinbase Exchange API · ราคาแปลงเป็น THB · <span id="marketUpdated">ยังไม่อัปเดต</span></div>
+      <div class="table-wrap"><table><thead><tr><th>ASSET</th><th>PRICE (THB)</th><th>24H</th><th>VOL. 24H (THB)</th></tr></thead><tbody id="marketRows"><tr><td colspan="4" class="empty">กำลังโหลดตลาด…</td></tr></tbody></table></div>
+      <div class="source" style="margin-top:7px">ข้อมูลตลาดสาธารณะ: <a href="https://www.coinbase.com/trending/top-volume" target="_blank" rel="noopener">Coinbase Top Volume</a> · <a href="https://api.exchange.coinbase.com/products" target="_blank" rel="noopener">Coinbase Exchange API</a></div>
+    </div>
+  </section>
+
+  <section id="powerEditor" class="section hidden">
+    <div class="section-head"><div class="section-title">MY POWER SETTINGS</div></div>
+    <div class="card"><div class="form-grid">
+      <div class="field"><label>TOTAL POWER</label><input id="myPowerValue2" type="number" min="0" step="any" placeholder="Total Power"/></div>
+      <div class="field"><label>UNIT</label><select id="myPowerUnit2"><option>GH</option><option>TH</option><option>PH</option><option selected>EH</option><option>ZH</option></select></div>
+      <div class="field"><label>PERMANENT POWER</label><input id="permanentValue2" type="number" min="0" step="any" placeholder="Permanent Power"/></div>
+      <div class="field"><label>PERMANENT UNIT</label><select id="permanentUnit2"><option>GH</option><option>TH</option><option>PH</option><option selected>EH</option>
